@@ -6,6 +6,7 @@ Short context file for coding agents so common repo facts do not need rediscover
 
 - **Engine**: Unity `6000.6.8f1` (`ProjectSettings/ProjectVersion.txt`)
 - **SDK**: `ksp2redux.sdk` `0.2.9-26w47a` (`Packages/manifest.json`)
+- **Mod version**: `0.8.2` (`Assets/KerbalLifeSupportSystem/swinfo.json`)
 - **Primary artifact**: `Deploy/KerbalLifeSupportSystem.zip`
 
 ## Project layout
@@ -36,6 +37,17 @@ Short context file for coding agents so common repo facts do not need rediscover
 - `StageAddressablesMetadata.cs`:
   copies `catalog.hash`, `catalog.json`, `settings.json`, `AddressablesLink/link.xml` into deploy addressables folder.
 - Deploy pipeline includes `StageAddressablesMetadata` after `StageAddressablesGroups`.
+
+## Consumables icon/rendering troubleshooting
+
+- If logs show `AssetProvider is unable to Get asset of type UnityEngine.Sprite ... hasn't been loaded yet`, treat it as icon preload/key-shape mismatch first.
+- Preload both CommunityResources icon key shapes before campaign UI:
+  - short key: `CR_ICO_<Resource>.png`
+  - full path key: `Assets/CommunityResources/Resource Icons/CR_ICO_<Resource>.png`
+- Current implementation location:
+  - preload + key resolution in `Assets/KerbalLifeSupportSystem/Code/KerbalLifeSupportSystemPlugin.cs` (`OnInitialized`)
+  - resource-definition patching (`resourceIconAssetAddress`, `isVisible`, `isTweakable`) in `OnCampaignLoaded`.
+- If Water still does not appear in the stock consumables panel after these fixes, likely external stock/dependency panel filtering behavior rather than KLSS resource-definition support.
 
 ## Release/version touchpoints
 
